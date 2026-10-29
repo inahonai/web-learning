@@ -1,0 +1,59 @@
+body {
+  background-color: #e5f8e0;
+  margin: 40px;
+}
+
+h1 {
+  color: #149886;
+}
+
+h2 {
+  color: #42b55b;
+}
+
+p {
+  font-size: 18px;
+}
+
+ul {
+  padding-left: 30px;
+}
+
+.goal {
+  width: 590px;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-color: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 20px;
+  border: 2px solid #149886;
+}
+
+.topic-list {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topic {
+  background-color: white;
+  padding: 32px;
+  border: 2px solid #149886;
+  border-radius: 20px;
+}
+
+/* 画面幅が600px以下のとき */
+@media (max-width: 600px) {
+  body {
+    margin: 20px;
+  }
+
+  .topic-list {
+    gap: 10px;
+  }
+
+  .topic {
+    padding: 20px;
+  }
+}

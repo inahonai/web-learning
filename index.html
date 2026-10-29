@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>私のWeb制作学習記録</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>私のWeb制作学習記録</h1>
+  <p>これは私が初めて作ったWebページです。 </p>
+  <p>学習開始日：2026年10月19日 </p>
+  <p class="goal">目標：WebサイトやECサイトを自作して売り出せるようにしたい</p>
+  <p>好きなWebページ：
+    <a href="https://www.nijisanji.jp/">にじさんじ</a>
+   </p>
+  <p>これから少しずつ、Web制作とセキュリティを学んでいきます。</p> 
+  <img src="images/figure_jump.png" alt="プロフィール画像">
+
+  <h2>覚え書</h2>
+  <ul>
+    <li>HTMLはWebページの構造を作る</li>
+    <li>CSSは見た目を整える</li>
+    <li>JavaScriptは動きをつける</li>
+  </ul>
+
+  <h2>学習ログ Day1</h2>
+  <ul>
+    <li>HTMLページを作成してブラウザ表示できた</li>
+    <li>開発者ツールでHTML構造を確認できた</li>
+    <li>HTMLはツリー構造で解釈される</li>
+    <li>＜a＞タグでリンクを作れる</li>
+  </ul>
+
+  <h2>学習ログ Day2</h2>
+  <ul>
+    <li>背景色を変更できた</li>
+    <li>h1の文字色を変更できた</li>
+    <li>bodyのmarginを変更して試せた</li>
+    <li>CSSをstyle.cssに分離できた</li>
+  </ul>
+
+  <h2>学習ログ Day3</h2>
+  <ul>
+    <li>HTMLにclassを追加</li>
+    <li>CSSでclassを指定</li>
+    <li>カード風の表示を試せた</li>
+    <li>色や余白の数値を変更できた</li>
+  </ul>
+
+  <h2>学習ログ Day4</h2>
+  <ul>
+    <li>content/padding/border/marginの理解</li>
+    <li>中身に枠線を追加</li>
+    <li>widthを変更してカードの幅を調整</li>
+    <li>box-sizing:border-boxの役割を覚える</li>
+  </ul>
+
+  <h2>今週の学習テーマ</h2>
+
+<div class="topic-list">
+  <div class="topic">CSSの復習</div>
+  <div class="topic">Flexbox</div>
+  <div class="topic">レスポンシブデザイン</div>
+</div>
+
+<h2>商品紹介</h2>
+
+<button id="productButton">商品詳細を見る</button>
+
+<div id="productDetails"></div>
+
+<h2>商品購入計算</h2>
+<p>商品価格：800円</p>
+
+<label for="quantityInput">購入数量：</label>
+<input id="quantityInput" type="number" value="1" min="1">
+
+<button id="calculateButton">合計金額を計算</button>
+
+<p id="totalMessage">数量を入力して計算してください。</p>
+
+
+<script>
+   // 商品データ
+  const product = {
+    name: "緑のノート",
+    price: 800,
+    stock: 12
+  };
+
+  // 商品情報を表示する場所を取得
+  const productButton = document.getElementById("productButton");
+  const productDetails = document.getElementById("productDetails");
+
+  // 商品詳細を表示する関数
+  function showProduct() {
+    productDetails.textContent =
+      product.name + "：" + product.price + "円、在庫：" + product.stock + "個";
+  }
+
+  // クリック時に関数を実行
+  productButton.addEventListener("click", showProduct);
+
+  const calculateButton = document.getElementById("calculateButton");
+  const quantityInput = document.getElementById("quantityInput");
+  const totalMessage = document.getElementById("totalMessage");
+
+  calculateButton.addEventListener("click", function () {
+    const inputValue = quantityInput.value;
+
+    if (inputValue === "") {
+    totalMessage.textContent = "数量を入力してください";
+    } else if (Number(inputValue) <= 0) {
+      totalMessage.textContent = "数量を1以上にしてください";
+    } else {
+      const quantity = Number(inputValue);
+      const total = product.price * quantity;
+      totalMessage.textContent = "合計金額：" + total + "円";
+    }
+  });
+
+</script>
+</body>
+</html>
