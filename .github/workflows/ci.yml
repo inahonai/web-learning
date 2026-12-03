@@ -12,3 +12,6 @@ jobs:
 
       - name: Check HTML file
         run: test -f index.html
+
+      - name: Run JavaScript test
+        run: node test.js
